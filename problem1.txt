@@ -1,0 +1,51 @@
+ALGORITHM VectorOperations
+VAR
+    n: INTEGER;           // Number of vector pairs
+    dim: INTEGER;         // Dimension of vectors
+    i, j, k: INTEGER;
+    ps: REAL;             // Dot product result
+    
+    // Procedure to calculate dot product
+    PROCEDURE dot_product(VAR v1, v2: ARRAY OF REAL; size: INTEGER; VAR result: REAL)
+    VAR
+        i: INTEGER;
+    BEGIN
+        result := 0.0;
+        FOR i FROM 0 TO size-1 DO
+            result := result + (v1[i] * v2[i]);
+        END_FOR
+    END_PROCEDURE
+    
+BEGIN
+    // Read number of vector pairs and dimension
+    Write("Enter number of vector pairs: ");
+    Read(n);
+    Write("Enter dimension of vectors: ");
+    Read(dim);
+    
+    // Dynamically allocate arrays for vectors
+    DECLARE vectors AS ARRAY[0..2*n-1, 0..dim-1] OF REAL;
+    
+    // Read all vectors
+    FOR i FROM 0 TO (2*n-1) DO
+        Write("Enter vector ", i+1, " (", dim, " elements): ");
+        FOR j FROM 0 TO dim-1 DO
+            Read(vectors[i][j]);
+        END_FOR
+    END_FOR
+    
+    // Check each pair for orthogonality
+    FOR k FROM 0 TO n-1 DO
+        // Calculate dot product for pair k
+        // vectors[2*k] is first vector of pair
+        // vectors[2*k + 1] is second vector of pair
+        dot_product(vectors[2*k], vectors[2*k + 1], dim, ps);
+        
+        // Check if orthogonal (dot product = 0)
+        IF ABS(ps) < 0.0001 THEN  // Using tolerance for floating-point comparison
+            Write("Vectors ", 2*k+1, " and ", 2*k+2, " are ORTHOGONAL");
+        ELSE
+            Write("Vectors ", 2*k+1, " and ", 2*k+2, " are NOT orthogonal. Dot product = ", ps:0:4);
+        END_IF
+    END_FOR
+END_ALGORITHM
